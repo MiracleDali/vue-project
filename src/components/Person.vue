@@ -1,48 +1,29 @@
 <template>
     <div class="person">
-        <h2>需求：当水温达到60度，或水位达到8米时。发送告警信息</h2>
-        <h2>当前水温:{{ temp }}℃</h2>
-        <h2>当前水位:{{ height }}m</h2>
-        <button @click="changeTemp">点我水温加十</button>
-        <button @click="changeHeight">点我水位加一</button>
+        <h1>china</h1>
+        <h2 ref="title2">北京</h2>
+        <h3>昌平</h3>
+        <button @click="showLog">点我输出H2这个元素</button>
     </div>
 </template>
 
 
+<!-- 
+用在普通 DOM 标签上，获取的是 DOM 节点
+用在 组件 标签上，获取的是组件实例对象
+-->
+
 <script setup lang="ts" name="Person123">
-    import { ref,watch,watchEffect } from 'vue'
+    import { ref } from 'vue'
 
     // 数据
-    let temp = ref(0)
-    let height = ref(0)
-
+    let title2 = ref()
+ 
     // 方法
-    function changeTemp() {
-        temp.value += 10
+    // 这里获取的是 DOM 节点
+    function showLog() {
+        console.log(title2.value)
     }
-    function changeHeight() {
-        height.value++
-    }
-
-    // 监听
-    // watch([temp,height],(newVal)=>{
-    //     // 从 newVal 中获取到最新的值
-    //     let [newTemp,newHeight] = newVal
-    //     if(newTemp >= 60 || newHeight >= 8) {
-    //         alert('告警信息：水温或水位超过阈值')
-    //     } 
-    //     console.log('当前水温:',newTemp,'当前水位:',newHeight)  
-    // })
-
-    // 使用watchEffect 监视
-    watchEffect(() => {
-        if(temp.value >= 60 || height.value >= 8) {
-            // alert('告警信息：水温或水位超过阈值')
-            console.log('告警信息：水温或水位超过阈值')
-        }
-    })
-
-
 </script>
 
 
