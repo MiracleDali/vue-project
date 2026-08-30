@@ -1,0 +1,72 @@
+<template>
+    <div class="person">
+        <h1>情况五，监视上述的多个数据</h1>
+        <h2>姓名:{{ persion.name }}</h2>
+        <h2>年龄:{{ persion.age }}</h2>
+        <h2>车:{{ persion.car.c1 }}, {{ persion.car.c2 }}</h2>
+
+        <button @click="changeName">修改姓名</button>
+        <button @click="changeAge">修改年龄</button>
+        <button @click="changeCar1">修改第一台车</button>
+        <button @click="changeCar2">修改第二台车</button>
+        <button @click="changeCar">修改整个车</button>
+    </div>
+</template>
+
+
+<script setup lang="ts" name="Person123">
+    import {reactive, watch} from 'vue'
+
+    // 定义数据
+    let persion = reactive({
+        name: "张三",
+        age: 18,
+        car: {
+            c1: "奔驰",
+            c2: "宝马",
+        }
+    })
+
+    // 定义方法
+    function changeName() {
+        persion.name += '~'
+    }
+    function changeAge() {
+        persion.age += 1
+    }
+    function changeCar1() {
+        persion.car.c1 = "保时捷"
+    }
+    function changeCar2() {
+        persion.car.c2 = "法拉利"
+    }
+    function changeCar() {
+        persion.car = {
+            c1: "夏利",
+            c2: "五菱",
+        }
+    }
+
+    // 监视，情况五
+    watch([() => {return persion.name, persion.car} ], (newVal, oldVal) => {
+        console.log('persion.car 值发生变化了', newVal, oldVal)
+    }, {deep: true})
+
+
+</script>
+
+
+<style scoped>
+    .person {
+        background-color: skyblue;
+        box-shadow: 0 0 10px;
+        border-radius: 10px;
+        padding: 20px;
+    }
+    button {
+        margin-left: 5px;
+    }
+    li {
+        font-size: 20px;
+    }
+</style>

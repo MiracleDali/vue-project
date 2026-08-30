@@ -1,45 +1,50 @@
 <template>
     <div class="person">
-        <h1>情况二 监视 ref 定义的对象类型数据</h1>
-        <h2>姓名:{{ preson.name }}</h2>
-        <h2>年龄:{{ preson.age }}</h2>
-        <button @click="changeName">修改名字</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changePreson">修改整个人</button>
+        <h2>需求：当水温达到60度，或水位达到8米时。发送告警信息</h2>
+        <h2>当前水温:{{ temp }}℃</h2>
+        <h2>当前水位:{{ height }}m</h2>
+        <button @click="changeTemp">点我水温加十</button>
+        <button @click="changeHeight">点我水位加一</button>
     </div>
 </template>
 
 
 <script setup lang="ts" name="Person123">
-    import {ref, watch} from "vue"
+    import { ref,watch,watchEffect } from 'vue'
 
-    // data 数据
-    let preson = ref({
-        name: "张三",
-        age: 18,
+    // 数据
+    let temp = ref(0)
+    let height = ref(0)
+
+    // 方法
+    function changeTemp() {
+        temp.value += 10
+    }
+    function changeHeight() {
+        height.value++
+    }
+
+    // 监听
+    // watch([temp,height],(newVal)=>{
+    //     // 从 newVal 中获取到最新的值
+    //     let [newTemp,newHeight] = newVal
+    //     if(newTemp >= 60 || newHeight >= 8) {
+    //         alert('告警信息：水温或水位超过阈值')
+    //     } 
+    //     console.log('当前水温:',newTemp,'当前水位:',newHeight)  
+    // })
+
+    // 使用watchEffect 监视
+    watchEffect(() => {
+        if(temp.value >= 60 || height.value >= 8) {
+            // alert('告警信息：水温或水位超过阈值')
+            console.log('告警信息：水温或水位超过阈值')
+        }
     })
 
-    // function 方法
-    function changeName() {
-        preson.value.name += '~'
-    }
-    function changeAge() {
-        preson.value.age += 1
-    }
-    function changePreson() {
-        preson.value = {
-            name: "李四",
-            age: 20,
-        }
-    }
-
-    // watch  监视的是 【ref】定义的对象类型数据， 监视的是对象的地址值
-    // 若想监视对象内部属性的变化，需要手动开启深度监视  {deep: true}
-    watch(preson, (newVal, oldVal) => {
-        console.log('person 值发生变化了', newVal, oldVal)
-    }, {deep: true, immediate: true})
 
 </script>
+
 
 <style scoped>
     .person {
