@@ -1,29 +1,29 @@
 <template>
     <div class="person">
-        <h1>china</h1>
-        <h2 ref="title2">北京</h2>
-        <h3>昌平</h3>
-        <button @click="showLog">点我输出H2这个元素</button>
+        ？？？
     </div>
 </template>
 
 
-<!-- 
-用在普通 DOM 标签上，获取的是 DOM 节点
-用在 组件 标签上，获取的是组件实例对象
--->
+<script lang="ts" setup name="Person123">
+    // 引入 在 types/index.ts 中定义的 PersonInter 接口
+    // @/ 路径表示 src 目录
+    import {type PersonInter, type Persons_1, getPerson} from '@/types'
 
-<script setup lang="ts" name="Person123">
-    import { ref } from 'vue'
+    // 类型为 PersonInter
+    let person: PersonInter = {id: 'id_1', name: '张三', age: 18}
 
-    // 数据
-    let title2 = ref()
- 
-    // 方法
-    // 这里获取的是 DOM 节点
-    function showLog() {
-        console.log(title2.value)
-    }
+    // 类型为 Array<PersonInter> <> 泛型
+    let personList:Persons_1 = [
+        {id: 'id_1', name: '张三', age: 18},
+        {id: 'id_2', name: '李四', age: 19},
+        {id: 'id_3', name: '王五', age: 20},
+    ]
+
+    // function
+    let person2: PersonInter = getPerson('id_2')
+    console.log(person2)
+
 </script>
 
 
