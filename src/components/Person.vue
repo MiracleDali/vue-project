@@ -1,28 +1,32 @@
 <template>
     <div class="person">
-        ？？？
+        <ul>
+            <li v-for="p in list" :key="p.id">
+                {{p.id}}: {{p.name}} -- {{p.age}}
+            </li>
+        </ul>
     </div>
 </template>
 
 
 <script lang="ts" setup name="Person123">
-    // 引入 在 types/index.ts 中定义的 PersonInter 接口
-    // @/ 路径表示 src 目录
-    import {type PersonInter, type Persons_1, getPerson} from '@/types'
+    import {type Persons_1} from '@/types'
 
-    // 类型为 PersonInter
-    let person: PersonInter = {id: 'id_1', name: '张三', age: 18}
+    // 接收list 并将参 赋给 x
+    // let x = defineProps(['list'])
 
-    // 类型为 Array<PersonInter> <> 泛型
-    let personList:Persons_1 = [
-        {id: 'id_1', name: '张三', age: 18},
-        {id: 'id_2', name: '李四', age: 19},
-        {id: 'id_3', name: '王五', age: 20},
-    ]
+    // 接收list 加 限制类型
+    // let y = defineProps<{list: Persons_1}>()
+    // console.log(y.list)
 
-    // function
-    let person2: PersonInter = getPerson('id_2')
-    console.log(person2)
+    // 接收list 加 限制类型 加 限制必要性表示可选参数 加 默认值
+    // withDefaults 设置默认值
+    // defineProps 接收参数
+    // list? 表示可选参数 主要是这里的 ？号
+    // Persons_1 限制类型
+    withDefaults(defineProps<{list?: Persons_1}>(), {
+        list: () => [{id: '1', name: '刘亦菲', age: 18}]
+    })
 
 </script>
 
