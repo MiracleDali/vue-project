@@ -1,20 +1,20 @@
 <template>
     <!-- html -->
-    <Person a="aaa" :list="personList"/>
+    <Person v-if="isShow"/>
 </template>
 
 
 <script lang="ts" setup name="App">
     // JS 或 TS
     import Person from './components/Person.vue'
-    import { reactive } from 'vue'
-    import {type Persons_1} from '@/types'
+    import { ref, onMounted } from 'vue'
 
-    let personList = reactive<Persons_1>([
-        {id: '1', name: '张三', age: 18},
-        {id: '2', name: '李四', age: 18},
-        {id: '3', name: '王五', age: 18}
-    ])
+    let isShow = ref(true)
+
+        // 挂载完毕
+    onMounted(() => {
+        console.log('父--挂载完毕')
+    })
 </script>
 
 

@@ -1,31 +1,51 @@
 <template>
     <div class="person">
-        <ul>
-            <li v-for="p in list" :key="p.id">
-                {{p.id}}: {{p.name}} -- {{p.age}}
-            </li>
-        </ul>
+        <h2>当前求和为{{ sum }}</h2>
+        <button @click="add">点我sum+1</button>
     </div>
 </template>
 
 
 <script lang="ts" setup name="Person123">
-    import {type Persons_1} from '@/types'
+    import { ref, onBeforeMount, onMounted, onBeforeUpdate, onUpdated, onBeforeUnmount, onUnmounted } from 'vue'
 
-    // 接收list 并将参 赋给 x
-    // let x = defineProps(['list'])
+    // 数据
+    let sum = ref(0)
+    // function
+    function add() {
+        sum.value += 1
+    }
 
-    // 接收list 加 限制类型
-    // let y = defineProps<{list: Persons_1}>()
-    // console.log(y.list)
+    ///////////////////////////      生命周期
 
-    // 接收list 加 限制类型 加 限制必要性表示可选参数 加 默认值
-    // withDefaults 设置默认值
-    // defineProps 接收参数
-    // list? 表示可选参数 主要是这里的 ？号
-    // Persons_1 限制类型
-    withDefaults(defineProps<{list?: Persons_1}>(), {
-        list: () => [{id: '1', name: '刘亦菲', age: 18}]
+    // 创建 这里就在 setup 中
+    console.log('创建')
+
+    // 挂载前
+    onBeforeMount(() => {
+        console.log('挂载前')
+    })
+    // 挂载完毕
+    onMounted(() => {
+        console.log('子--挂载完毕')
+    })
+
+    // 更新前
+    onBeforeUpdate(() => {
+        console.log('更新前')
+    })
+    // 更新完毕
+    onUpdated(() => {
+        console.log('更新完毕')
+    })
+
+    // 卸载前
+    onBeforeUnmount(() => {
+        console.log('卸载前')
+    })
+    // 卸载完毕
+    onUnmounted(() => {
+        console.log('卸载完毕')
     })
 
 </script>
