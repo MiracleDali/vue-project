@@ -10,6 +10,17 @@
     import { ref } from 'vue'
 
     const count = ref(0)
+
+    // 生命周期钩子
+    import { onMounted, onUnmounted } from 'vue'
+        // onMounted 是在页面加载完成后执行
+    onMounted(() => {
+        console.log('About 页面挂载完成')
+    })
+        // onUnmounted 是在页面卸载时执行
+    onUnmounted(() => {
+        console.log('About 页面卸载完成')
+    })
 </script>
 
 <style scoped>
