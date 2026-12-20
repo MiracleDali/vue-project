@@ -2,6 +2,8 @@
 
 前端框架路由器通用总结
 
+[查看-history 和 hash模式的具体代码](./router/index.ts#L4-L14)
+
 1. **`history`模式**
 
    > 优点：`URL`更加美观，不带有`#`，更接近传统的网站`URL`。
