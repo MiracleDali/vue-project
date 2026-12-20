@@ -1,11 +1,39 @@
-4.5.  路由 router【to的两种写法】
+## 4.6. 【命名路由】
 
-```Vue
-<!-- 第一种：to的字符串写法 -->
-<router-link active-class="active" to="/home">主页</router-link>
+作用：可以简化路由跳转及传参（后面就讲）。
 
-<!-- 第二种：to的对象写法 -->
-<router-link active-class="active" :to="{path:'/home'}">Home</router-link>
+给路由规则命名：
+
+[查看-具体用法src\router\index.ts](./router/index.ts#L22-L35)
+
+```js
+routes:[
+  {
+    name:'zhuye',
+    path:'/home',
+    component:Home
+  },
+  {
+    name:'xinwen',
+    path:'/news',
+    component:News,
+  },
+  {
+    name:'guanyu',
+    path:'/about',
+    component:About
+  }
+]
 ```
 
-[点击查看具体使用方法](./App.vue#L11-L13)
+跳转路由：
+
+[查看-具体用法src\App.vue](./App.vue#L9-L13)
+
+```vue
+<!--简化前：需要写完整的路径（to的字符串写法） -->
+<router-link to="/news/detail">跳转</router-link>
+
+<!--简化后：直接通过名字跳转（to的对象写法配合name属性） -->
+<router-link :to="{name:'guanyu'}">跳转</router-link>
+```

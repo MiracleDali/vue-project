@@ -19,14 +19,17 @@ const router = createRouter({
             redirect: '/home',
         },
         {
-            path: '/home',
-            component: Home,
+            name: 'zhuye',        // 路由规则的名称
+            path: '/home',        // 路由规则的匹配路径
+            component: Home,      // 匹配成功后，显示的组件
         },
         {
+            name: 'xinwen',
             path: '/news',
             component: News,
         },
         {
+            name: 'guanyu',
             path: '/about',
             component: About,
         },

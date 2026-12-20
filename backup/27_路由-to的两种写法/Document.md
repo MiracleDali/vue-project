@@ -8,4 +8,4 @@
 <router-link active-class="active" :to="{path:'/home'}">Home</router-link>
 ```
 
-[点击查看具体使用方法](./App.vue#L11-L13)
+[点击查看具体使用方法](./App.vue#L9-L13)
