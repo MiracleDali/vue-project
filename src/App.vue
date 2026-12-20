@@ -7,8 +7,10 @@
         <div class="navigate">
             <!-- 下面这些是 “路由组件” 行业规范，放在 "views 或 pages" 文件夹下 -->
             <RouterLink to="/home" active-class="active">首页</RouterLink>
-            <RouterLink to="/news" active-class="active">新闻</RouterLink>
-            <RouterLink to="/about" active-class="active">关于</RouterLink>
+            
+            <RouterLink to="/news" active-class="active">新闻</RouterLink>      <!-- 第一种：to的字符串写法 -->
+            
+            <RouterLink :to="{path:'/about'}" active-class="active">关于</RouterLink>     <!-- 第二种：to的对象写法 -->
             <!-- test -->
         </div>
 
