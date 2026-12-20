@@ -10,8 +10,7 @@ import About from '@/components/About.vue'
 
 // 第二步：创建路由器
 const router = createRouter({
-    // 路由器的工作模式
-    history: createWebHistory(),
+    history: createWebHistory(),  // 路由器的工作模式
     // 路由规则
     routes: [
         {   // 设置默认路由

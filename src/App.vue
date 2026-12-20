@@ -11,7 +11,7 @@
         </div>
 
         <!-- 展示区 -->
-        <div class="main-content">
+        <div class="main-content"> 
             <RouterView></RouterView>
         </div>
 
@@ -20,6 +20,7 @@
 
 
 <script lang="ts" setup name="App">
+    // 导入组件 作用是告诉编译器，这个文件是一个组件
     import {RouterView, RouterLink} from 'vue-router'
 </script>
 
@@ -78,4 +79,4 @@
     border-radius: 8px;
     color: #909399;
 }
-</style>
+</style> 
